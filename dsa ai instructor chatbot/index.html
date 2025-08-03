@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DSA AI INSTRUCTOR</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #0d0c22;
+      --container-bg: #1a1a2e;
+      --primary-accent: #00f5ff;
+      --secondary-accent: #ff00c1;
+      --text-color: #e0e0e0;
+      --text-secondary: #a0a0b0;
+      --border-color: rgba(0, 245, 255, 0.2);
+      --error-color: #ff4d4d;
+      --transition: all 0.3s ease-in-out;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto Mono', monospace;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 40px 20px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 800px;
+      background-color: var(--container-bg);
+      border-radius: 15px;
+      padding: 30px 40px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 0 30px rgba(0, 245, 255, 0.15), 0 0 15px rgba(255, 0, 193, 0.1);
+      animation: fadeIn 1s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 35px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 25px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--primary-accent), var(--secondary-accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 10px rgba(0, 245, 255, 0.3);
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: var(--text-secondary);
+    }
+
+    .input-container {
+      margin-bottom: 30px;
+    }
+
+    #prompt-input {
+      width: 100%;
+      min-height: 120px;
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 15px;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 1rem;
+      color: var(--text-color);
+      resize: vertical;
+      transition: var(--transition);
+    }
+
+    #prompt-input:focus {
+      outline: none;
+      border-color: var(--primary-accent);
+      box-shadow: 0 0 10px rgba(0, 245, 255, 0.3);
+    }
+
+    #prompt-input::placeholder {
+      color: var(--text-secondary);
+      opacity: 0.7;
+    }
+
+    #generate-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px;
+      margin-top: 15px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(90deg, var(--primary-accent), var(--secondary-accent));
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 5px 15px rgba(0, 245, 255, 0.2);
+    }
+
+    #generate-btn:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 245, 255, 0.3);
+    }
+
+    #generate-btn:disabled {
+      background: #555;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .output-container {
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 30px;
+      min-height: 200px;
+      background-color: rgba(13, 12, 34, 0.5);
+    }
+
+    .loader {
+      width: 40px;
+      height: 40px;
+      border: 4px solid var(--border-color);
+      border-top-color: var(--primary-accent);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 40px auto;
+      display: none;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .error {
+      background-color: rgba(255, 77, 77, 0.1);
+      border: 1px solid var(--error-color);
+      color: var(--error-color);
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      text-align: center;
+      display: none;
+    }
+
+    #response-output {
+      line-height: 1.8;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      opacity: 0.6;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-color);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary-accent);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--secondary-accent);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>DSA AI INSTRUCTOR</h1>
+      <p class="subtitle">Your Personal Data Structures & Algorithms Tutor</p>
+    </header>
+
+    <main>
+      <div class="input-container">
+        <textarea id="prompt-input"
+          placeholder="e.g., Explain Big O notation, how does a hash map handle collisions, or write a Python DFS function..."></textarea>
+        <button id="generate-btn">
+          <i class="fas fa-bolt"></i>
+          Generate Explanation
+        </button>
+      </div>
+
+      <div class="output-container">
+        <div class="loader" id="loader"></div>
+        <div class="error" id="error-message"></div>
+        <div id="response-output">
+          <p>Welcome to the DSA AI INSTRUCTOR. I only answer questions related to <strong>Data Structures and Algorithms</strong>.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>Created by Pratik ❤️</p>
+      <p>&copy; <span id="copyright-year"></span> All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+  const promptInput = document.getElementById('prompt-input');
+  const generateBtn = document.getElementById('generate-btn');
+  const loader = document.getElementById('loader');
+  const errorMessage = document.getElementById('error-message');
+  const responseOutput = document.getElementById('response-output');
+
+  const API_URL = "/api/generate";
+  let chatHistory = JSON.parse(localStorage.getItem("chatHistory")) || [];
+
+  // ✅ Load existing chat history on page load
+  function loadChatHistory() {
+    responseOutput.innerHTML = "";
+    if (chatHistory.length === 0) {
+      responseOutput.innerHTML = `<p>Welcome to the DSA AI INSTRUCTOR. I only answer questions related to <strong>Data Structures and Algorithms</strong>.</p>`;
+      return;
+    }
+
+    chatHistory.forEach(entry => {
+      responseOutput.innerHTML += `
+        <div class="chat-entry">
+          <p><strong>🧑‍💻 You:</strong> ${entry.question}</p>
+          <div class="answer">${formatResponse(entry.answer)}</div>
+          <hr style="border-color:rgba(255,255,255,0.1);margin:10px 0;">
+        </div>`;
+    });
+  }
+
+  // ✅ Save chat history to Local Storage
+  function saveChatHistory() {
+    localStorage.setItem("chatHistory", JSON.stringify(chatHistory));
+  }
+
+  // ✅ Format AI response
+  function formatResponse(text) {
+    return text
+      .replace(/```(\w*)\n([\s\S]*?)```/g, (m, l, c) => `<pre><code>${c.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code></pre>`)
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/^### (.*$)/gim, '<h3>$1</h3>')
+      .replace(/^\* (.*$)/gim, '<li>$1</li>')
+      .replace(/(\n?<li>.*<\/li>)+/g, '<ul>$&</ul>')
+      .split('\n').map(p => p.trim()).filter(p => p).map(p => {
+        if (p.startsWith('<') && p.endsWith('>')) return p;
+        return `<p>${p}</p>`;
+      }).join('');
+  }
+
+  // ✅ Generate explanation from backend
+  async function generateExplanation() {
+    const prompt = promptInput.value.trim();
+    if (!prompt) {
+      errorMessage.textContent = "Please enter a question first.";
+      errorMessage.style.display = 'block';
+      return;
+    }
+
+    generateBtn.disabled = true;
+    loader.style.display = 'block';
+    errorMessage.style.display = 'none';
+
+    try {
+      const response = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt }),
+      });
+
+      const data = await response.json();
+
+      if (data.candidates && data.candidates.length > 0) {
+        const rawText = data.candidates[0].content.parts[0].text;
+
+        // ✅ Add new chat entry
+        chatHistory.push({
+          question: prompt,
+          answer: rawText
+        });
+        saveChatHistory();
+        loadChatHistory();
+
+        promptInput.value = "";
+      } else {
+        responseOutput.innerHTML += `<p>No response generated.</p>`;
+      }
+    } catch (error) {
+      errorMessage.innerHTML = `An error occurred: ${error.message}`;
+      errorMessage.style.display = 'block';
+    } finally {
+      generateBtn.disabled = false;
+      loader.style.display = 'none';
+    }
+  }
+
+  generateBtn.addEventListener('click', generateExplanation);
+
+  promptInput.addEventListener('keypress', (event) => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault();
+      generateBtn.click();
+    }
+  });
+
+  document.getElementById('copyright-year').textContent = new Date().getFullYear();
+
+  // ✅ Load chat history on page load
+  window.addEventListener("load", loadChatHistory);
+</script>
+</body>
+</html>
