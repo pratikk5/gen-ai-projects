@@ -23,7 +23,7 @@ A specialized AI tutor focused exclusively on Data Structures and Algorithms. Bu
 - Storage: LocalStorage for chat persistence
 
 ### 2. Udyam Catalyst 🚀
-**Location:** `udyam catolyst chatbot/`
+**Location:** `udyam catalyst chatbot/`
 
 An AI startup co-pilot designed specifically for Indian entrepreneurs. Provides business strategy, market analysis, and startup guidance with a focus on the Indian market ecosystem.
 
@@ -73,7 +73,7 @@ An AI startup co-pilot designed specifically for Indian entrepreneurs. Provides 
 
 4. **Setup Udyam Catalyst**
    ```bash
-   cd "udyam catolyst chatbot"
+   cd "udyam catalyst chatbot"
    npm install
    ```
    
@@ -92,7 +92,7 @@ cd "dsa ai instructor chatbot"
 
 **For Udyam Catalyst:**
 ```bash
-cd "udyam catolyst chatbot"
+cd "udyam catalyst chatbot"
 node api/chat.js
 # Then open index.html in your browser
 ```
@@ -107,7 +107,7 @@ gen-ai-projects/
 │   ├── index.html               # DSA chat interface
 │   ├── package.json             # DSA dependencies
 │   └── package-lock.json
-├── udyam catolyst chatbot/
+├── udyam catalyst chatbot/
 │   ├── api/
 │   │   └── chat.js              # Startup chat API
 │   ├── index.html               # Startup chat interface
@@ -182,9 +182,6 @@ gen-ai-projects/
 
 This project is licensed under the ISC License - see the individual `package.json` files for details.
 
-## 👨‍💻 Author
-
-**Pratik** - *Initial work* - [Your GitHub Profile]
 
 ## 🙏 Acknowledgments
 
