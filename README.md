@@ -182,9 +182,6 @@ gen-ai-projects/
 
 This project is licensed under the ISC License - see the individual `package.json` files for details.
 
-## 👨‍💻 Author
-
-**Pratik** - *Initial work* - [Your GitHub Profile]
 
 ## 🙏 Acknowledgments
 
